@@ -1,0 +1,4 @@
+{
+  "bus": "/dev/i2c-0",
+  "address": "0x6a"
+}

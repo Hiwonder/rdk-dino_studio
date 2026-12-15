@@ -1,0 +1,14 @@
+target/
+__pycache__/
+*.pyc
+AGENTS.md
+*.key
+*.pem
+secret*
+.env*
+.venv/
+# Exclude large 3D model blobs (>100MB GitHub limit)
+*.glb
+*.glb.gz
+*.glb.br
+*.swp
