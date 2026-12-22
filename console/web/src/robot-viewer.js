@@ -1,9 +1,8 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { modelConfigUrl, wingModelConfigUrl } from './model-resource.js';
+import { loadModelAsset, modelConfigUrl, wingModelConfigUrl } from './model-resource.js';
 import { createViewerEnvironment } from './viewer-environment.js';
-import { createModelPaletteControl } from './model-palette.js';
 import { centerTrunkOnPlatform, createFootHeightAligner, positionForPose } from './ground-placement.js';
 import { createActionReferenceView } from './action-reference-view.js';
 import { createJointHighlighter } from './joint-highlights.js';
@@ -90,37 +89,29 @@ export function createRobotViewer({ request, toast, context }) {
   });
 
   const modelPaletteMaterials = new Map();
-  const modelPalettes = {
-    white_orange: { body_deep_blue: '#f2f2f2', body_yellow: '#f28c28', body_foot: '#f28c28', body_mouth: '#f28c28', body_black: '#424548' },
-    yellow_black: { body_deep_blue: '#ffcf29', body_yellow: '#424548', body_foot: '#ffcf29', body_mouth: '#424548', body_black: '#424548' },
-    black_orange: { body_deep_blue: '#424548', body_yellow: '#f28c28', body_foot: '#f28c28', body_mouth: '#f28c28', body_black: '#424548' },
-    navy: { body_deep_blue: '#102c60', body_yellow: '#ffcf29', body_foot: '#ffcf29', body_mouth: '#ffcf29', body_black: '#424548' },
+  const modelPalette = {
+    body_deep_blue: '#424548',
+    body_yellow: '#f28c28',
+    body_foot: '#f28c28',
+    body_mouth: '#f28c28',
+    body_black: '#424548',
   };
   const separatePaletteVisuals = new Map([
     ['visual_p_left_ankle_01', 'body_foot'],
     ['visual_p_right_ankle_01', 'body_foot'],
     ['visual_p_mouth_01', 'body_mouth'],
+    ['visual_p_head_yaw_02', 'body_black'],
   ]);
 
   function applyModelPalette() {
-    const palette = modelPalettes[$('model-palette').value];
     for (const [material, originalColor] of modelPaletteMaterials) {
-      const color = palette[material.name];
+      const color = modelPalette[material.name];
       if (color === null) material.color.copy(originalColor);
       else material.color.set(color);
     }
     referenceView?.invalidate();
     calibrationView?.invalidate();
   }
-  const paletteControl = createModelPaletteControl({
-    select: $('model-palette'),
-    valid: value => typeof value === 'string' && Object.hasOwn(modelPalettes, value),
-    apply: applyModelPalette,
-    request,
-    onError: error => toast(`模型配色保存失败：${error.message}`, true),
-    onLoadError: error => console.warn('读取模型配色失败', error.message),
-  });
-  paletteControl.load();
 
   function highlightSelectedJoints() {
     const { selected, joints } = context();
@@ -237,7 +228,7 @@ export function createRobotViewer({ request, toast, context }) {
       const response = await fetch(configUrl);
       if (!response.ok) throw new Error('模型配置读取失败');
       const config = await response.json();
-      const gltf = await new GLTFLoader().loadAsync(`/assets/imu-viewer-resources/${config.model}`);
+      const gltf = await loadModelAsset(new GLTFLoader(), config.model);
       modelAsset = config.model;
       modelRoot = gltf.scene;
       trunk = gltf.scene.getObjectByName(config.root_node);
@@ -268,7 +259,7 @@ export function createRobotViewer({ request, toast, context }) {
             ? mesh.material.map(separateMaterial) : separateMaterial(mesh.material);
         }
         for (const material of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) {
-          if (Object.hasOwn(modelPalettes.navy, material.name)) modelPaletteMaterials.set(material, material.color.clone());
+          if (Object.hasOwn(modelPalette, material.name)) modelPaletteMaterials.set(material, material.color.clone());
         }
       });
       applyModelPalette();

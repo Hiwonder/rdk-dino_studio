@@ -26,7 +26,6 @@ from app.models.online_update import OnlineModelUpdater, device_versions
 from app.models.update_control import ModelUpdateControlConflict, UpdateControl
 from app.robot.controller import Controller, DemoHardware
 from app.robot.protocol import REGISTERS, ACCESSORY_SERVO_IDS, ImuSampleTimeout, ServoOperationError
-from app.robot.diagnostics import DiagnosticsCollector
 from app.robot.robotd_state import query_robotd
 from app.robot.studio import ActionCancelled, WORKSPACES
 from app.sensors.camera import Camera
@@ -381,17 +380,6 @@ class Handler(BaseHTTPRequestHandler):
                     item[target] = round((now - sampled) * 1000) if sampled is not None else None
                     if source == "sampled_monotonic" and sampled is not None:
                         item.setdefault("t_ns", round(sampled * 1e9))
-            diag = getattr(self.server, "diagnostics", None)
-            if diag is not None:
-                try:
-                    diag_info = diag.analyze(state)
-                    state["diagnostics"] = diag_info
-                    if state.get("online") is False and diag_info.get("summary"):
-                        base_err = state.get("error") or ""
-                        if not base_err or "订阅超时" in base_err or "断开" in base_err:
-                            state["error"] = f"{base_err}（{diag_info['summary']}）" if base_err else diag_info["summary"]
-                except Exception as diag_err:
-                    logging.debug("故障诊断模块异常：%s", diag_err)
             self.send_json(state)
             state_done = time.monotonic()
             if (auxiliary is not None and state_done - state_started > .5 and
@@ -488,10 +476,25 @@ class Handler(BaseHTTPRequestHandler):
             mime = mimetypes.guess_type(target.name)[0] or "application/octet-stream"
             if target.suffix == ".js":
                 mime = "text/javascript"
+            encoding = None
+            serve_target = target
+            if target.suffix == ".glb":
+                gz_target = target.with_name(target.name + ".gz")
+                accepted = self.headers.get("Accept-Encoding", "").lower().split(",")
+                if gz_target.is_file() and any(item.strip() == "gzip" for item in accepted):
+                    serve_target = gz_target
+                    encoding = "gzip"
+            if target.name == "attitude-model.json":
+                cache_ctrl = "no-cache"
+            elif path.startswith("/assets/") and ("-" in target.name):
+                cache_ctrl = "public, max-age=31536000, immutable"
+            elif path.startswith("/assets/"):
+                cache_ctrl = "public, max-age=86400"
+            else:
+                cache_ctrl = "no-cache"
             try:
-                with target.open('rb') as source:
-                    self.send_headers(target.stat().st_size, mime,
-                                      cache="public, max-age=86400" if path.startswith("/assets/") else "no-cache")
+                with serve_target.open('rb') as source:
+                    self.send_headers(serve_target.stat().st_size, mime, cache=cache_ctrl, encoding=encoding)
                     shutil.copyfileobj(source, self.wfile, length=64 * 1024)
             except (ConnectionError, TimeoutError):
                 self.close_connection = True
@@ -928,7 +931,6 @@ def main():
         server.actions_directory = Path(__file__).resolve().parent / "actions"
         server.action_documents = ActionDocuments(Path(__file__).resolve().parent / "action-groups")
         server.model_palette = ModelPaletteStore()
-        server.diagnostics = DiagnosticsCollector()
         server.network_announcement = AudioToggleStore(DEFAULT_NETWORK_ANNOUNCEMENT_PATH, "网络播报设置无效")
         server.mouth_audio = AudioToggleStore(Path(args.robot_root) / "target/mouth-sound.json", "嘴部开合音效设置无效")
         server.model_manager = (ModelManager(args.robot_root, controller.observer.query)

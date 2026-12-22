@@ -12,11 +12,9 @@ import './font.css';
 import './calibration-view.css';
 import './notifications.css';
 import './interaction.css';
-import './diagnostics-panel.css';
 import { createDeviceStatus } from './device-status.js';
 import { createConnectionStatus, createLowVoltageIndicator, createSidebar, displayVoltage, lowVoltageWarning, renderTopbarVoltage } from './sidebar.js';
 import { createNotifications } from './notifications.js';
-import { createDiagnosticsPanel } from './diagnostics-panel.js';
 import { createServoPanel } from './servo-panel.js';
 import { createServoDebugMode } from './servo-debug-mode.js';
 import { createActionEditor } from './action-editor.js';
@@ -93,7 +91,6 @@ const liveServoFresh = servo => deviceFresh(servo, state, sampleElapsed(), conne
   Number.isFinite(state?.device_report_age_ms) ? SERVO_STATUS_MAX_AGE_MS : SAMPLE_MAX_AGE_MS);
 
 const setConnectionStatus = createConnectionStatus($);
-const diagnosticsPanel = createDiagnosticsPanel($);
 const setSidebarOpen = createSidebar($, iconsRefresh);
 const toast = createNotifications($('toast'));
 const workspaceToast = workspace => (message, error, options) => {
@@ -1064,7 +1061,7 @@ function renderState() {
         : invalid ? '舵机数据异常' : stale ? '设备数据过期'
           : (info.readonly ? 'robotd · 只读' : info.demo ? '演示连接' : '设备在线');
     setConnectionStatus(connectionStatus, !connectionError && (calibrating || sidebarFresh && !faults && !communication && !timeout && !missing && !invalid && !stale) ? 'live' : 'error',
-      connectionError || state.diagnostics?.summary || sidebarState.error || '');
+      connectionError || sidebarState.error || '');
   }
   setText('pose-status', state.device_paused ? '维护占用' : state.calibration?.active ? '标定中'
     : state.imu_source === 'compare' ? (state.imu_comparison?.valid ? '双路有效' : '对比中')
@@ -1075,7 +1072,6 @@ function renderState() {
   const angles = valid ? quaternionAngles(state.imu.quaternion_wxyz) : [null, null, null];
   const heldAngles = !valid && state.imu?.valid && $('curve-roll').textContent !== '--';
   $('chart').closest('.chart-layout').classList.toggle('historical', heldAngles);
-  diagnosticsPanel.render(state.diagnostics, connectionError);
   renderTof();
   for (const [index, id] of ['roll', 'pitch', 'yaw'].entries()) {
     if (!heldAngles) {

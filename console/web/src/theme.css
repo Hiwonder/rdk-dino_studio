@@ -15,7 +15,7 @@ html[data-theme=dark] #parameter-view button:not([aria-pressed=true]):hover{back
 html[data-theme=dark] #parameter-view button[aria-pressed=true]{background:#55c58c;color:#10251a}
 html[data-theme=dark] #parameter-view button[aria-pressed=true]:hover{background:#7bdbac;color:#10251a}
 html[data-theme=dark] .sidebar{background:#1a2b36}
-html[data-theme=dark] .brand-mark{color:#27282b}
+html[data-theme=dark] .brand-mark{background:#0a0b0d;color:#ff8a1c;border-color:rgba(255,138,28,.42)}
 html[data-theme=dark] .sidebar .device-stats dd{color:#f2f4f6}
 html[data-theme=dark] #demo-badge{background:#49391d;color:#f0b85d}
 html[data-theme=dark] .c1{color:var(--chart-roll)}

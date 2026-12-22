@@ -94,12 +94,13 @@ html[data-theme=dark] .sidebar-footer-button:hover{background:#344852;color:#f2f
 .sidebar{min-width:0;overflow-x:hidden;transition:width 240ms ease,padding 240ms ease}
 /* Keep the icon independent of the animated sidebar padding. */
 .sidebar .brand-mark{position:absolute;left:14px;top:24.5px}
-.sidebar .brand-copy{margin-left:38px}
+.sidebar .brand-copy{margin-left:42px}
 @media(min-width:721px){
   body.studio-shell{transition:grid-template-columns 240ms ease}
   .sidebar{width:100%;overflow-x:hidden}
   body.sidebar-collapsed{grid-template-columns:52px minmax(0,1fr)}
   .sidebar-collapsed .sidebar{width:100%;padding:24px 8px 12px;gap:22px;overflow-x:hidden;overflow-y:auto}
+  .sidebar-collapsed .sidebar .brand-mark{left:9px}
   .sidebar-collapsed .sidebar .brand-copy,.sidebar-collapsed .sidebar #connection,.sidebar-collapsed .sidebar #demo-badge,.sidebar-collapsed .sidebar .workspace-nav span{display:none}
   .sidebar-collapsed .sidebar .connection{justify-content:center}
   .sidebar-collapsed .sidebar #sidebar-content{align-items:center}

@@ -1,7 +1,7 @@
 import { openModelCache, readCachedModel, writeCachedModel } from './model-cache.js';
 
 // 3D model configuration.
-export const modelConfigUrl = '/assets/imu-viewer-resources/attitude-model.json?v=9afab73fcf8011a6';
+export const modelConfigUrl = '/assets/imu-viewer-resources/attitude-model.json?v=2e7500eca3321c0b';
 
 const modelDirectory = '/assets/imu-viewer-resources/';
 

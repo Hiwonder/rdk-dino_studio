@@ -8,7 +8,7 @@ export function createWorkspaceVisuals({ request, confirmAction, toast, context,
   const palette = document.getElementById('model-palette');
   const resetView = document.getElementById('reset-view');
   const modelStatus = document.getElementById('model-loading');
-  palette.disabled = true;
+  if (palette) palette.disabled = true;
   resetView.disabled = true;
   let page = '', calibrationActive = false, chartsActive = false;
   let viewer, viewerLoad, calibrationControls, calibrationCharts, calibrationLoad;
@@ -72,7 +72,7 @@ export function createWorkspaceVisuals({ request, confirmAction, toast, context,
     viewerLoad = import('./robot-viewer.js').then(({ createRobotViewer }) => {
       if (!viewerPages.has(page)) return;
       viewer = createRobotViewer({ request, toast, context });
-      palette.disabled = false;
+      if (palette) palette.disabled = false;
       resetView.disabled = false;
       if (latestPose) viewer.updatePose(latestPose);
       if (latestStatuses) viewer.updateStatuses(latestStatuses);

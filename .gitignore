@@ -12,3 +12,4 @@ secret*
 *.glb.gz
 *.glb.br
 *.swp
+!console/web/public/assets/imu-viewer-resources/robot-eeab6d1fc8c0.glb

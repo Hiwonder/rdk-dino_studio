@@ -5,11 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0b0e12" />
     <meta name="color-scheme" content="dark" />
-    <title>RDK Dino Studio</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>RDKDino Studio</title>
   </head>
   <body class="studio-shell">
     <aside id="sidebar" class="sidebar" aria-label="设备控制侧栏">
-      <div class="brand" title="RDK Dino Studio"><span class="brand-mark"><i data-lucide="bot"></i></span><div class="brand-copy"><strong>RDK Dino</strong><span>Studio <small id="app-version"></small></span></div></div>
+      <div class="brand" title="RDKDino Studio"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 5.5A2.7 2.7 0 0 1 13.2 2.8H18.5A2.6 2.6 0 0 1 21.1 5.4V6.8A1.5 1.5 0 0 1 19.6 8.3H16.1"/><path d="M19.7 8.3A2 2 0 0 1 17.7 10.3H14.9V15.1A2.2 2.2 0 0 1 12.7 17.3H9.1C6.4 17.3 4.2 16 2.9 13.7C5.2 14.1 7.3 13.4 8.8 11.8C9.9 10.6 10.5 9.1 10.5 7.4V5.5"/><path d="M14.9 12.7H17.5V14.1"/><path d="M9.5 17.3V21.1H11.6"/><path d="M13.2 17.3V21.1H15.3"/><path d="M10.5 5.8L8.9 6.5L10.4 7.5"/><path d="M10.1 8.9L8.5 9.5L9.7 10.6"/><circle cx="17.4" cy="5.4" r="0.95" fill="currentColor" stroke="none"/></svg></span><div class="brand-copy"><strong>RDKDino</strong><span>Studio <small id="app-version"></small></span></div></div>
       <div id="sidebar-content">
         <nav class="workspace-nav" aria-label="控制台页面">
           <button type="button" data-workspace="control" class="studio-only" title="运动控制" hidden><i data-lucide="gamepad-2"></i><span>运动控制</span></button>
@@ -42,7 +43,6 @@
     </aside>
     <div id="sidebar-scrim" hidden></div>
     <div id="toast" role="log" aria-live="polite" aria-relevant="additions text" hidden></div>
-    <section id="diagnostic-banner" role="alert" aria-live="polite" hidden data-i18n-skip><div class="diag-banner-head"><span id="diagnostic-banner-heading" class="diag-banner-heading">设备异常诊断</span><button id="diagnostic-banner-close" class="diag-banner-close" type="button">收起</button></div><ul id="diagnostic-banner-list" class="diag-list"></ul></section>
     <div class="topbar-telemetry">
       <div class="topbar-metric" title="CPU 温度">
         <span aria-hidden="true">CPU <span id="topbar-cpu-throttled" title="已降频" hidden></span></span>
@@ -203,7 +203,6 @@
             <div id="viewer">
               <span id="model-loading">模型加载中</span>
               <span id="model-servo-alert" class="viewer-servo-alert" role="status" hidden>红色：舵机异常</span>
-              <select id="model-palette" class="viewer-palette" aria-label="模型配色"><option value="white_orange">白橙</option><option value="yellow_black">黄黑</option><option value="black_orange" selected>黑橙</option><option value="navy">蓝黄</option></select>
               <label class="torque-switch viewer-camera-switch" title="显示摄像头画面" hidden><span>摄像头</span><input id="camera-enabled" type="checkbox" role="switch" aria-label="显示摄像头画面" checked /></label>
               <label class="torque-switch viewer-imu-switch" title="模型跟随 IMU 姿态"><span>IMU</span><input id="model-imu-follow" type="checkbox" role="switch" aria-label="模型跟随 IMU 姿态" /></label>
               <label class="torque-switch viewer-reference-switch" title="显示参考姿态"><span>参考姿态</span><input id="reference-pose" type="checkbox" role="switch" aria-label="显示参考姿态" /></label>
