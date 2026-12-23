@@ -29,11 +29,11 @@ OFFLINE_FILES = {"source": "source.tar", "build": "build.tar"}
 
 
 def available(root, compatible_path=Path("/proc/device-tree/compatible")):
-    # The published runtime archives currently contain the RK3566 services and drivers.
+    # RDK X5 online/offline OTA update entry.
     if not (root / "scripts" / "update.py").is_file():
         return False
     try:
-        return b"rockchip,rk3566" in compatible_path.read_bytes().split(b"\0")
+        return b"D-Robotics, x5" in compatible_path.read_bytes().split(b"\0")
     except OSError:
         return False
 
@@ -72,7 +72,7 @@ def update_source(updater):
     """Ask the updater for the effective source shared with terminal updates."""
     try:
         source = json.loads(run_updater(updater + ["--source-info"], 10))
-        if (not isinstance(source, dict) or source.get("source") not in ("gitee", "github", "internal")
+        if (not isinstance(source, dict) or source.get("source") not in ("gitee", "github")
                 or source.get("channel") not in ("main", "develop")
                 or source.get("scheme") not in ("http", "https")
                 or not isinstance(source.get("host"), str) or not source["host"]
