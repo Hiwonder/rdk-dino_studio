@@ -87,6 +87,7 @@ class ModelManager:
         self.policies = self.root / "policies"
         self.current = self.root / "model-current"
         self.versions_path = self.current / ".model-versions.json"
+        self.bundled_versions_path = self.root / "model-version.json"
         self.pending = self.root / "model-pending"
         self.pending_index = self.pending / "index.json"
         self.defaults = self.root / "model-defaults"
@@ -111,12 +112,37 @@ class ModelManager:
                 and isinstance(entry.get("version"), str) and MODEL_VERSION.fullmatch(entry["version"])
                 and isinstance(entry.get("sha256"), str) and SHA256.fullmatch(entry["sha256"])}
 
+    def _read_bundled_versions(self):
+        try:
+            with self.bundled_versions_path.open("r", encoding="utf-8") as source:
+                data = json.load(source)
+        except FileNotFoundError:
+            return {}
+        except (OSError, ValueError, UnicodeError) as error:
+            logging.warning("无法读取内置模型版本清单：%s", error)
+            return {}
+        models = data.get("models") if isinstance(data, dict) else None
+        if not isinstance(models, dict):
+            return {}
+        return {slot: {"version": entry["version"], "sha256": entry["sha256"]} for slot, entry in models.items()
+                if isinstance(slot, str) and isinstance(entry, dict)
+                and isinstance(entry.get("version"), str) and MODEL_VERSION.fullmatch(entry["version"])
+                and isinstance(entry.get("sha256"), str) and SHA256.fullmatch(entry["sha256"])}
+
     def model_versions(self, models):
         """Return known versions only for the models currently loaded by robotd."""
         versions = self._read_versions()
-        return {model["id"]: versions[model["id"]] for model in models
-                if model.get("path") and model["id"] in versions
-                and versions[model["id"]]["sha256"] == model["sha256"]}
+        bundled = self._read_bundled_versions()
+        result = {}
+        for model in models:
+            slot, sha = model.get("id"), model.get("sha256")
+            if not model.get("path") or not slot:
+                continue
+            if slot in versions and versions[slot]["sha256"] == sha:
+                result[slot] = versions[slot]
+            elif slot in bundled and bundled[slot]["sha256"] == sha:
+                result[slot] = bundled[slot]
+        return result
 
     @contextmanager
     def _version_operation(self):
