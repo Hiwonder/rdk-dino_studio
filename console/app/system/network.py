@@ -10,7 +10,7 @@ import time
 
 
 INTERFACE = "wlan0"
-ANNOUNCEMENT_SOCKET = "/run/rdkdino-network-speech.sock"
+ANNOUNCEMENT_SOCKET = "/run/rdk-dino-network-speech.sock"
 DISCOVERY_PORT = 9027
 DISCOVERY_REQUEST = b"LOBOT_NET_DISCOVER"
 HOTSPOT_PREFIXES = {"RDK-Dino": "RDK-", "WonderDuck": "WD-"}

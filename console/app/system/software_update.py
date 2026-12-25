@@ -17,7 +17,7 @@ from app.system.runtime_config import RELEASE_VERSION, SHA256, software_build, s
 from app.system.service_control import _run
 
 
-UNIT = "rdkdino-software-update"
+UNIT = "rdk-dino-software-update"
 BACKUP_ID = re.compile(r"\.software-update-[A-Za-z0-9_]+")
 UPDATE_LOCK = threading.Lock()
 CLOCK_SYNC_LOCK = threading.Lock()

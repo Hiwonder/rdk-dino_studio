@@ -14,9 +14,9 @@ REVISION = re.compile(r"[0-9a-f]{40}\Z")
 SHA256 = re.compile(r"[0-9a-f]{64}\Z")
 PALETTES = frozenset(("white_orange", "yellow_black", "black_orange", "navy"))
 DEFAULT_PALETTE = "yellow_black"
-DEFAULT_PALETTE_PATH = Path.home() / ".config" / "rdkdino-studio" / "model-palette.json"
-DEFAULT_NETWORK_ANNOUNCEMENT_PATH = Path.home() / ".config" / "rdkdino-studio" / "network-announcement.json"
-DEFAULT_LANGUAGE_PATH = Path.home() / ".config" / "rdkdino-studio" / "language.json"
+DEFAULT_PALETTE_PATH = Path.home() / ".config" / "rdk-dino-studio" / "model-palette.json"
+DEFAULT_NETWORK_ANNOUNCEMENT_PATH = Path.home() / ".config" / "rdk-dino-studio" / "network-announcement.json"
+DEFAULT_LANGUAGE_PATH = Path.home() / ".config" / "rdk-dino-studio" / "language.json"
 BOOT_ID_PATH = Path("/proc/sys/kernel/random/boot_id")
 
 
@@ -176,7 +176,7 @@ class AudioToggleStore:
 def robot_root(value=None):
     """Resolve the configured robot directory independently of the Studio checkout."""
     if value is None:
-        value = os.environ.get("ROBOT_ROOT", str(Path.home() / "rdkdino"))
+        value = os.environ.get("ROBOT_ROOT", str(Path.home() / "rdk-dino"))
     return Path(value).expanduser().resolve()
 
 

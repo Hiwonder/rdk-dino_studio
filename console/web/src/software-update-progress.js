@@ -23,7 +23,7 @@ const activities = {
   recovery: '准备更新中断后的恢复程序',
   rest: '等待机器人休息并锁定控制',
   stop: '停止机器人服务',
-  switch_source: '切换 RDKDino 与 Studio 源码',
+  switch_source: '切换 RDK-Dino 与 Studio 源码',
   install_bundle: '解压、安装并校验运行组件',
   start: '启动机器人服务',
   health: '检查机器人、Studio 和网页操控服务',

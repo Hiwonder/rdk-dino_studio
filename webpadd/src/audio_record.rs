@@ -16,7 +16,7 @@ const MAX_SECONDS: u64 = 120;
 static NEXT_PROBE: AtomicU64 = AtomicU64::new(0);
 
 pub(super) fn recording_directory() -> PathBuf {
-    if let Some(directory) = std::env::var_os("RDKDINO_AUDIO_RECORD_DIR").or_else(|| std::env::var_os("WONDERDUCK_AUDIO_RECORD_DIR")) {
+    if let Some(directory) = std::env::var_os("RDK_DINO_AUDIO_RECORD_DIR").or_else(|| std::env::var_os("RDKDINO_AUDIO_RECORD_DIR")).or_else(|| std::env::var_os("WONDERDUCK_AUDIO_RECORD_DIR")) {
         let directory = PathBuf::from(directory);
         if directory.is_absolute() { return directory; }
         tracing::warn!(path = %directory.display(), "ignoring relative recording directory");

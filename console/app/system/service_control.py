@@ -76,7 +76,7 @@ def restart_robotd(path):
             _run(["sudo", "-n", "/usr/bin/systemctl", "daemon-reload"], "重载服务配置失败")
         # PID 1 owns the delayed restart, so the HTTP server can reply before
         # robotd and its child processes are stopped.
-        command = ["/usr/bin/systemd-run", "--unit=rdkdino-robotd-restart", "--on-active=2s",
+        command = ["/usr/bin/systemd-run", "--unit=rdk-dino-robotd-restart", "--on-active=2s",
                    "--timer-property=AccuracySec=100ms", "--timer-property=RemainAfterElapse=no",
                    "--collect", "/usr/bin/systemctl", "restart", "robotd.service"]
         guard_expiry_seconds = 35
