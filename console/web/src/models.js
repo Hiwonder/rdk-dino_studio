@@ -7,7 +7,7 @@ const modelLabels = {
   kick_right: '右踢（ball_kick_right）', roulade: '翻滚', headstand: '倒立',
 };
 // Also send the fixed address for compatibility with an already running console.
-const ONLINE_MODEL_DIRECTORY = 'https://wonderrl.hiwonder.com.cn/download/RDK-Dino/';
+const ONLINE_MODEL_DIRECTORY = 'https://wonderrl.hiwonder.com.cn/download/RDKDino/';
 
 function modelName(model) {
   return model ? (modelLabels[model.id] || model.name || model.id) : '--';
