@@ -11,7 +11,7 @@
 [![Main Repo](https://img.shields.io/badge/主控仓库-Hiwonder%2Frdk--dino-black.svg)](https://github.com/Hiwonder/rdk-dino)
 [![RL Stack](https://img.shields.io/badge/RL训练-Hiwonder%2Frdk--dino__rl-FF7A2F.svg)](https://github.com/Hiwonder/rdk-dino_rl)
 
-[**浏览器直接访问（`http://设备IP:8090`）**](#简介) · [**体验在线仿真器**](https://wonderrl.hiwonder.com/WonderDuck/Simulator/) · [**板端主仓库**](https://github.com/Hiwonder/rdk-dino) · [**RDK-Dino RL**](https://github.com/Hiwonder/rdk-dino_rl) · [**中文社区**](https://forum.hiwonder.com.cn/)
+[**浏览器直接访问（`http://设备IP:8090`）**](#简介) · [**体验在线仿真器**](https://wonderrl.hiwonder.com.cn/RDKDino/Simulator/) · [**板端主仓库**](https://github.com/Hiwonder/rdk-dino) · [**RDK-Dino RL**](https://github.com/Hiwonder/rdk-dino_rl) · [**中文社区**](https://forum.hiwonder.com.cn/)
 
 [English](README.md) | **简体中文**
 
@@ -35,7 +35,7 @@
 | **板端主控运行时** | **[Hiwonder/rdk-dino](https://github.com/Hiwonder/rdk-dino)** | Rust 核心守护进程（`robotd`、`padd`、`mediad`、`tofd`、`updater`），以子模块集成 Studio |
 | **Web 控制台 (Studio)** | **[Hiwonder/rdk-dino_studio](https://github.com/Hiwonder/rdk-dino_studio)** *（本仓库）* | `:8090` 网页控制台、3D 姿态可视化、舵机与 IMU 标定、OTA 及 `.onnx` 模型部署 |
 | **强化学习训练工程** | **[Hiwonder/rdk-dino_rl](https://github.com/Hiwonder/rdk-dino_rl)** | MuJoCo Warp PPO 训练并导出 `.onnx` 策略，可直接上传到 Studio 在真机运行 |
-| **在线浏览器仿真器** | **[wonderrl.hiwonder.com](https://wonderrl.hiwonder.com/WonderDuck/Simulator/)** | 免安装浏览器快速体验双足 RL 动作策略 |
+| **在线浏览器仿真器** | **[wonderrl.hiwonder.com.cn](https://wonderrl.hiwonder.com.cn/RDKDino/Simulator/)** | 免安装浏览器快速体验双足 RL 动作策略 |
 
 ---
 

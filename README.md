@@ -11,7 +11,7 @@
 [![Main Repo](https://img.shields.io/badge/Runtime-Hiwonder%2Frdk--dino-black.svg)](https://github.com/Hiwonder/rdk-dino)
 [![RL Stack](https://img.shields.io/badge/RL-Hiwonder%2Frdk--dino__rl-FF7A2F.svg)](https://github.com/Hiwonder/rdk-dino_rl)
 
-[**Open in Browser (`http://DEVICE_IP:8090`)**](#overview) · [**Online Simulator**](https://wonderrl.hiwonder.com/WonderDuck/Simulator/) · [**Main Robot Repo**](https://github.com/Hiwonder/rdk-dino) · [**RDK-Dino RL**](https://github.com/Hiwonder/rdk-dino_rl) · [**Community Forum**](https://forum.hiwonder.com/)
+[**Open in Browser (`http://DEVICE_IP:8090`)**](#overview) · [**Online Simulator**](https://wonderrl.hiwonder.com/RDKDino/Simulator/) · [**Main Robot Repo**](https://github.com/Hiwonder/rdk-dino) · [**RDK-Dino RL**](https://github.com/Hiwonder/rdk-dino_rl) · [**Community Forum**](https://forum.hiwonder.com/)
 
 **English** | [简体中文](README_zh.md)
 
@@ -35,7 +35,7 @@
 | **Onboard Control Runtime** | **[Hiwonder/rdk-dino](https://github.com/Hiwonder/rdk-dino)** | Rust control daemons (`robotd`, `padd`, `mediad`, `tofd`, `updater`), integrates Studio as a git submodule |
 | **Web Console (Studio)** | **[Hiwonder/rdk-dino_studio](https://github.com/Hiwonder/rdk-dino_studio)** *(this repo)* | Robot web console (`:8090`), 3D pose viewer, servo/IMU calibration, OTA & ONNX model deployment |
 | **RL Training Stack** | **[Hiwonder/rdk-dino_rl](https://github.com/Hiwonder/rdk-dino_rl)** | MuJoCo Warp PPO training & ONNX policy export for direct upload into Studio |
-| **Online Simulator** | **[wonderrl.hiwonder.com](https://wonderrl.hiwonder.com/WonderDuck/Simulator/)** | Zero-install browser sandbox for quick try-out of built-in policies |
+| **Online Simulator** | **[wonderrl.hiwonder.com](https://wonderrl.hiwonder.com/RDKDino/Simulator/)** | Zero-install browser sandbox for quick try-out of built-in policies |
 
 ---
 
