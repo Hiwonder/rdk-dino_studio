@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./docs/media/studio-console-zh.jpg" alt="RDK-Dino Studio 网页控制台" width="92%" />
+<img src="./docs/media/studio-console-zh.jpg" alt="RDK-Dino Studio 网页控制台" width="100%" />
 
 # RDK-Dino Studio
 
