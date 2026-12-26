@@ -217,7 +217,7 @@ import { bindMotionInput } from './motion-input.js';
         const startedAt = performance.now();
         pickMouthTimer = setTimeout(() => {
           if (!studioActive || !state.active || document.body.dataset.consolePage !== 'control'
-              || motionUnavailable() || !ownsControl || !session.open
+              || motionUnavailable() || otherController || !controlLeaseReady || !session.open
               || performance.now() - startedAt >= 1500) {
             cancelPickMouth(true);
             return;
@@ -2277,7 +2277,9 @@ import { bindMotionInput } from './motion-input.js';
         const wingDuration = document.documentElement.dataset.debugMode === 'on' ? wingFlapRanges[requestedWingFlap]?.valueAsNumber : undefined;
         if (session.send({ type: "input", seq: ++sequence, ...state, head_stick,
           wing_flap: requestedWingFlap, wing_flap_duration_ms: wingDuration,
-          mouth_auto: pickMouthOpened || undefined, mouth_cancel: (mouthCancelPending || pickMouthActive) || undefined,
+          mouth_auto: pickMouthOpened || undefined,
+          mouth_pending: (pickMouthActive && !pickMouthOpened) || undefined,
+          mouth_cancel: (mouthCancelPending || pickMouthActive) || undefined,
           mouth_held: mouthPointer !== null || mouthKeys.size > 0 })) {
           mouthCancelPending = false;
         }

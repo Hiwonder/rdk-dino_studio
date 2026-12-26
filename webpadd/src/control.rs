@@ -18,6 +18,7 @@ pub(super) struct Input {
     pub left_trigger: f64,
     pub right_trigger: f64,
     pub mouth_auto: bool,
+    pub mouth_pending: bool,
     pub mouth_cancel: bool,
     pub mouth_held: Option<bool>,
     pub wing_flap: proto::WingFlapMode,
@@ -47,10 +48,11 @@ impl Input {
                 .into_iter()
                 .all(|v| v.abs() < 0.05)
     }
-    // Automatic pickup jaw motion is not a manual input that should prevent
-    // neutral arming, but it must keep the control lease while it is active.
+    // Automatic pickup jaw motion (including its brief pre-open lead-in) is not
+    // a manual input that should prevent neutral arming, but it must keep the
+    // control lease while active so the 250 ms idle release never cancels it.
     pub fn requests_control(self) -> bool {
-        self.mouth_auto || !self.neutral()
+        self.mouth_auto || self.mouth_pending || !self.neutral()
     }
     fn mouth_pressure(self) -> f64 {
         self.left_trigger.max(self.right_trigger)
@@ -123,6 +125,8 @@ pub(super) enum BrowserMessage {
         right_trigger: f64,
         #[serde(default)]
         mouth_auto: bool,
+        #[serde(default)]
+        mouth_pending: bool,
         #[serde(default)]
         mouth_cancel: bool,
         #[serde(default)]
@@ -1029,17 +1033,28 @@ mod ownership_tests {
             active: true, last_input: Some(now), owner_idle_since: Some(now),
             ..Default::default()
         };
+        let pending = Input { mouth_pending: true, ..Default::default() };
+        assert!(pending.neutral());
+        assert!(pending.requests_control());
+        for tick in 0..=8 {
+            let at = now + Duration::from_millis(40 * tick);
+            control.receive(pending, true, at);
+            assert!(!control.release_due(at));
+            assert!(control_frame(&control, at).iter().any(|call|
+                matches!(call, proto::Call::RobotMouth(p) if p.open == 0.0)));
+        }
+        let open_start = now + Duration::from_millis(360);
         let auto = Input { mouth_auto: true, ..Default::default() };
         assert!(auto.neutral()); // automatic motion must not block neutral arming
         assert!(auto.requests_control());
         for tick in 0..=35 {
-            let at = now + Duration::from_millis(40 * tick);
+            let at = open_start + Duration::from_millis(40 * tick);
             control.receive(auto, true, at);
             assert!(!control.release_due(at));
             assert!(control_frame(&control, at).iter().any(|call|
                 matches!(call, proto::Call::RobotMouth(p) if p.open == 1.0)));
         }
-        let expired = now + Duration::from_millis(40 * 35) + INPUT_TTL + CONTROL_PERIOD;
+        let expired = open_start + Duration::from_millis(40 * 35) + INPUT_TTL + CONTROL_PERIOD;
         assert!(control.release_due(expired));
         assert!(control_frame(&control, expired).iter().any(|call|
             matches!(call, proto::Call::RobotMouth(p) if p.open == 0.0)));
