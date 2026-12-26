@@ -9,9 +9,9 @@
 [![License: AGPL-3.0](https://img.shields.io/badge/Code-AGPL--3.0-blue.svg)](LICENSE)
 [![3D Model: CC BY-NC-SA 4.0](https://img.shields.io/badge/3D%20GLB-CC%20BY--NC--SA%204.0-orange.svg)](console/web/public/assets/imu-viewer-resources/CC-BY-NC-SA-4.0.txt)
 [![Main Repo](https://img.shields.io/badge/主控仓库-Hiwonder%2Frdk--dino-black.svg)](https://github.com/Hiwonder/rdk-dino)
-[![RL Stack](https://img.shields.io/badge/RL训练-Hiwonder%2Frdkdino__rl-FF7A2F.svg)](https://github.com/Hiwonder/rdkdino_rl)
+[![RL Stack](https://img.shields.io/badge/RL训练-Hiwonder%2Frdk--dino__rl-FF7A2F.svg)](https://github.com/Hiwonder/rdk-dino_rl)
 
-[**浏览器直接访问（`http://设备IP:8090`）**](#简介) · [**体验在线仿真器**](https://wonderrl.hiwonder.com/WonderDuck/Simulator/) · [**板端主仓库**](https://github.com/Hiwonder/rdk-dino) · [**RDK-Dino RL**](https://github.com/Hiwonder/rdkdino_rl) · [**中文社区**](https://forum.hiwonder.com.cn/)
+[**浏览器直接访问（`http://设备IP:8090`）**](#简介) · [**体验在线仿真器**](https://wonderrl.hiwonder.com/WonderDuck/Simulator/) · [**板端主仓库**](https://github.com/Hiwonder/rdk-dino) · [**RDK-Dino RL**](https://github.com/Hiwonder/rdk-dino_rl) · [**中文社区**](https://forum.hiwonder.com.cn/)
 
 [English](README.md) | **简体中文**
 
@@ -34,7 +34,7 @@
 | :--- | :--- | :--- |
 | **板端主控运行时** | **[Hiwonder/rdk-dino](https://github.com/Hiwonder/rdk-dino)** | Rust 核心守护进程（`robotd`、`padd`、`mediad`、`tofd`、`updater`），以子模块集成 Studio |
 | **Web 控制台 (Studio)** | **[Hiwonder/rdk-dino_studio](https://github.com/Hiwonder/rdk-dino_studio)** *（本仓库）* | `:8090` 网页控制台、3D 姿态可视化、舵机与 IMU 标定、OTA 及 `.onnx` 模型部署 |
-| **强化学习训练工程** | **[Hiwonder/rdkdino_rl](https://github.com/Hiwonder/rdkdino_rl)** | MuJoCo Warp PPO 训练并导出 `.onnx` 策略，可直接上传到 Studio 在真机运行 |
+| **强化学习训练工程** | **[Hiwonder/rdk-dino_rl](https://github.com/Hiwonder/rdk-dino_rl)** | MuJoCo Warp PPO 训练并导出 `.onnx` 策略，可直接上传到 Studio 在真机运行 |
 | **在线浏览器仿真器** | **[wonderrl.hiwonder.com](https://wonderrl.hiwonder.com/WonderDuck/Simulator/)** | 免安装浏览器快速体验双足 RL 动作策略 |
 
 ---
@@ -45,7 +45,7 @@
 - **设备状态与 3D 数字孪生**：基于 Three.js 实时渲染 RDK-Dino 三维姿态模型，同步展示控制周期/延迟/超时指标、舵机最高温度、CPU 温度/占用、内存与电池电压状态。
 - **IMU 校准与舵机调试**：内置 IMU 标定流程、全身 15 路 `HX-08LCM` 关节偏置微调、一键关节卸力/上力切换与在线运行参数调优。
 - **动作编辑器**：可视化关键帧时间轴编辑，轻松编排并试运行自定义关节动作组。
-- **ONNX 模型管理（Sim-to-Real 部署入口）**：支持将 **[rdkdino_rl](https://github.com/Hiwonder/rdkdino_rl)** 训练导出的 `.onnx` 策略文件直接上传到真机并绑定动作槽位（`model_deploy.py`），亦支持一键拉取官方在线模型更新，无需重新编译固件。
+- **ONNX 模型管理（Sim-to-Real 部署入口）**：支持将 **[rdk-dino_rl](https://github.com/Hiwonder/rdk-dino_rl)** 训练导出的 `.onnx` 策略文件直接上传到真机并绑定动作槽位（`model_deploy.py`），亦支持一键拉取官方在线模型更新，无需重新编译固件。
 - **网络管理与可视化 OTA**：支持 Wi-Fi 局域网/热点切换、查看蓝牙 MAC 地址（用于 PS3 手柄配对），并在「系统设置 → 软件版本」中完成带异常自动回滚保护的在线或离线软件升级（Studio 0.2.0+）。
 
 ---

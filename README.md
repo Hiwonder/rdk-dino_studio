@@ -9,9 +9,9 @@
 [![License: AGPL-3.0](https://img.shields.io/badge/Code-AGPL--3.0-blue.svg)](LICENSE)
 [![3D Model: CC BY-NC-SA 4.0](https://img.shields.io/badge/3D%20GLB-CC%20BY--NC--SA%204.0-orange.svg)](console/web/public/assets/imu-viewer-resources/CC-BY-NC-SA-4.0.txt)
 [![Main Repo](https://img.shields.io/badge/Runtime-Hiwonder%2Frdk--dino-black.svg)](https://github.com/Hiwonder/rdk-dino)
-[![RL Stack](https://img.shields.io/badge/RL-Hiwonder%2Frdkdino__rl-FF7A2F.svg)](https://github.com/Hiwonder/rdkdino_rl)
+[![RL Stack](https://img.shields.io/badge/RL-Hiwonder%2Frdk--dino__rl-FF7A2F.svg)](https://github.com/Hiwonder/rdk-dino_rl)
 
-[**Open in Browser (`http://DEVICE_IP:8090`)**](#overview) · [**Online Simulator**](https://wonderrl.hiwonder.com/WonderDuck/Simulator/) · [**Main Robot Repo**](https://github.com/Hiwonder/rdk-dino) · [**RDK-Dino RL**](https://github.com/Hiwonder/rdkdino_rl) · [**Community Forum**](https://forum.hiwonder.com/)
+[**Open in Browser (`http://DEVICE_IP:8090`)**](#overview) · [**Online Simulator**](https://wonderrl.hiwonder.com/WonderDuck/Simulator/) · [**Main Robot Repo**](https://github.com/Hiwonder/rdk-dino) · [**RDK-Dino RL**](https://github.com/Hiwonder/rdk-dino_rl) · [**Community Forum**](https://forum.hiwonder.com/)
 
 **English** | [简体中文](README_zh.md)
 
@@ -34,7 +34,7 @@
 | :--- | :--- | :--- |
 | **Onboard Control Runtime** | **[Hiwonder/rdk-dino](https://github.com/Hiwonder/rdk-dino)** | Rust control daemons (`robotd`, `padd`, `mediad`, `tofd`, `updater`), integrates Studio as a git submodule |
 | **Web Console (Studio)** | **[Hiwonder/rdk-dino_studio](https://github.com/Hiwonder/rdk-dino_studio)** *(this repo)* | Robot web console (`:8090`), 3D pose viewer, servo/IMU calibration, OTA & ONNX model deployment |
-| **RL Training Stack** | **[Hiwonder/rdkdino_rl](https://github.com/Hiwonder/rdkdino_rl)** | MuJoCo Warp PPO training & ONNX policy export for direct upload into Studio |
+| **RL Training Stack** | **[Hiwonder/rdk-dino_rl](https://github.com/Hiwonder/rdk-dino_rl)** | MuJoCo Warp PPO training & ONNX policy export for direct upload into Studio |
 | **Online Simulator** | **[wonderrl.hiwonder.com](https://wonderrl.hiwonder.com/WonderDuck/Simulator/)** | Zero-install browser sandbox for quick try-out of built-in policies |
 
 ---
@@ -45,7 +45,7 @@
 - **Real-Time Device Status & 3D Digital Twin**: Interactive Three.js 3D robot pose viewer synchronized with onboard IMU orientation, live control-loop period/delay/timeout telemetry, max servo temperature, CPU load, and battery voltage monitoring.
 - **IMU Calibration & Servo Debugging**: Guided IMU calibration workflows, per-joint offset trimming across all 15 `HX-08LCM` servos, torque release/enable toggles, and live runtime parameter tuning.
 - **Visual Action Editor**: Timeline-based keyframe editor to author, preview, and play back custom multi-joint action groups.
-- **ONNX Model Management (Sim-to-Real)**: Upload custom `.onnx` policies exported from **[rdkdino_rl](https://github.com/Hiwonder/rdkdino_rl)** or fetch official online RDK-Dino models directly in Studio (`model_deploy.py`), binding them to behavior slots without reflashing firmware.
+- **ONNX Model Management (Sim-to-Real)**: Upload custom `.onnx` policies exported from **[rdk-dino_rl](https://github.com/Hiwonder/rdk-dino_rl)** or fetch official online RDK-Dino models directly in Studio (`model_deploy.py`), binding them to behavior slots without reflashing firmware.
 - **Network & Visual OTA Updates**: Configure Wi-Fi STA/AP settings, view Bluetooth MAC for PS3 controller pairing, and run rollback-safe Online or Offline software updates in **Settings → Software version** (Studio 0.2.0+).
 
 ---
