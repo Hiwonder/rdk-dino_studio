@@ -11,6 +11,7 @@ import mimetypes
 import os
 from pathlib import Path
 import queue
+import re
 import shutil
 import signal
 import subprocess
@@ -533,7 +534,7 @@ class Handler(BaseHTTPRequestHandler):
             if path == "/api/device-data":
                 self.send_json(self.apply_device_data(length, body))
                 return
-            if path in ("/api/models/apply", "/api/models/stage"):
+            if path in ("/api/models/apply", "/api/models/stage", "/api/models/import"):
                 manager = self.model_manager()
                 if self.headers.get("Content-Type", "").split(";", 1)[0].strip().lower() != "application/octet-stream":
                     raise ValueError("请选择模型文件")
@@ -548,6 +549,23 @@ class Handler(BaseHTTPRequestHandler):
                     name = names[0] if names else None
                     if path == "/api/models/stage":
                         result = manager.stage(slots[0], body, length, name, self.headers.get("X-Model-SHA256"))
+                    elif path == "/api/models/import":
+                        expected_sha = self.headers.get("X-Model-SHA256")
+                        if expected_sha is not None:
+                            expected_sha = expected_sha.strip().lower() or None
+                            if expected_sha is not None and not re.fullmatch(r"[0-9a-f]{64}", expected_sha):
+                                raise ValueError("模型 SHA-256 无效")
+                        model_version = self.headers.get("X-Model-Version")
+                        if model_version is not None:
+                            model_version = model_version.strip() or None
+                        with self.model_operation() as (before_apply, policy_restarted):
+                            result = manager.apply(
+                                slots[0], body, length, name,
+                                before_apply=before_apply,
+                                expected_sha256=expected_sha,
+                                model_version=model_version,
+                            )
+                        result["policy_restarted"] = policy_restarted
                     else:
                         with self.model_operation() as (before_apply, policy_restarted):
                             result = manager.apply(slots[0], body, length, name, before_apply=before_apply)
