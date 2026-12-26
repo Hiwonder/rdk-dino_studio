@@ -25,9 +25,21 @@
   let fpsTime = performance.now();
   let lastVideoTime = -1;
   let lastPresentedFrames = null;
+  function resetFpsWindow() {
+    frames = 0;
+    fpsTime = performance.now();
+    lastVideoTime = -1;
+    lastPresentedFrames = null;
+  }
   const fpsTimer = setInterval(() => {
     const now = performance.now();
-    fpsOutput.textContent = (frames * 1000 / (now - fpsTime)).toFixed(0);
+    if (document.hidden) {
+      resetFpsWindow();
+      return;
+    }
+    const elapsed = now - fpsTime;
+    if (elapsed < 200) return;
+    fpsOutput.textContent = (frames * 1000 / elapsed).toFixed(0);
     frames = 0;
     fpsTime = now;
   }, 1000);
@@ -37,9 +49,11 @@
     const callback = (_, metadata) => {
       frameHandle = null;
       if (stopped || video.paused) return;
-      if (metadata) {
-        frames += lastPresentedFrames === null || metadata.presentedFrames < lastPresentedFrames
-          ? 1 : metadata.presentedFrames - lastPresentedFrames;
+      if (document.hidden) {
+        resetFpsWindow();
+      } else if (metadata) {
+        const delta = lastPresentedFrames === null ? 1 : metadata.presentedFrames - lastPresentedFrames;
+        frames += delta > 0 && delta <= 10 ? delta : 1;
         lastPresentedFrames = metadata.presentedFrames;
       } else if (video.currentTime !== lastVideoTime) {
         frames++;
@@ -50,6 +64,7 @@
     frameHandle = video.requestVideoFrameCallback
       ? video.requestVideoFrameCallback(callback) : requestAnimationFrame(callback);
   }
+  document.addEventListener('visibilitychange', resetFpsWindow);
 
   function stopCounting() {
     if (frameHandle !== null) {
