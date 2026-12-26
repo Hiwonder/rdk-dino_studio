@@ -312,6 +312,7 @@ const ENGLISH = new Map(Object.entries({
   '机器人控制及 Apache 组件': 'Robot control and Apache components', '动作编辑通用组件': 'Action editor components',
   'Apache-2.0，版权归各贡献者所有。': 'Apache-2.0; copyright belongs to the contributors.',
   '机器人三维模型': 'Robot 3D model', '来源和修改说明': 'Source and modifications',
+  'CC BY-NC-SA 4.0 · RDK-Dino。': 'CC BY-NC-SA 4.0 · RDK-Dino.',
   'CC BY-NC-SA 4.0 · WonderDuck。': 'CC BY-NC-SA 4.0 · WonderDuck.',
   'MIT，© 2010–2025 three.js 作者。': 'MIT, © 2010–2025 three.js authors.',
   'ISC；部分 Feather 图标适用 MIT。': 'ISC; some Feather icons are licensed under MIT.',

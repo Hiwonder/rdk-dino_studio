@@ -16,8 +16,8 @@
     if (!/^[0-9a-f]{40}$/.test(data?.revision || '')) return;
     document.querySelectorAll('[data-studio-source]').forEach(link => {
       const base = link.dataset.studioSource === 'gitee'
-        ? 'https://gitee.com/hiwonder_official/wonderduck_studio'
-        : 'https://github.com/Hiwonder/wonderduck_studio';
+        ? 'https://gitee.com/hiwonder_official/rdk-dino_studio'
+        : 'https://github.com/Hiwonder/rdk-dino_studio';
       link.href = `${base}/tree/${data.revision}`;
     });
   }).catch(() => {});

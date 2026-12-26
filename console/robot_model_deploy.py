@@ -24,7 +24,7 @@ RECONCILE_TIMEOUT = 15
 RECONCILE_INTERVAL = .5
 RECEIVER_BOOTSTRAP = (
     "import os,runpy,sys;"
-    "p=os.path.expanduser('~/wonderduck/extensions/wonderduck_studio/console/model_deploy.py');"
+    "p=os.path.expanduser('~/rdk-dino/extensions/rdk-dino_studio/console/model_deploy.py');"
     "sys.path.insert(0,os.path.dirname(p));runpy.run_path(p,run_name='__main__')"
 )
 
@@ -60,7 +60,7 @@ def add_robot_deployment_arguments(parser):
 
 
 def add_robot_ssh_user(parser):
-    parser.add_argument("--robot-ssh-user", default="wonderduck",
+    parser.add_argument("--robot-ssh-user", default="sunrise",
                         help="使用设备端接收程序时的 SSH 账号（默认 %(default)s）")
 
 
@@ -235,7 +235,7 @@ def _loopback(host):
         return False
 
 
-def _receiver_command(base, slot, digest=None, filename=None, *, ssh_user="wonderduck"):
+def _receiver_command(base, slot, digest=None, filename=None, *, ssh_user="sunrise"):
     host = urlsplit(base).hostname
     if _loopback(host):
         receiver = _local_receiver_path()
@@ -260,7 +260,7 @@ def _receiver_command(base, slot, digest=None, filename=None, *, ssh_user="wonde
     return command
 
 
-def _run_receiver(base, slot, *, blob=None, digest=None, filename=None, ssh_user="wonderduck"):
+def _run_receiver(base, slot, *, blob=None, digest=None, filename=None, ssh_user="sunrise"):
     submitted = digest is not None
     command = _receiver_command(base, slot, digest, filename, ssh_user=ssh_user)
     try:
@@ -376,7 +376,7 @@ def deploy_model(path, slot, args, *, expected_sha256=None):
     except StudioUnavailable:
         if stage_only:
             raise
-        return _deploy_receiver(base, slot, blob, digest, target.name, ssh_user=getattr(args, "robot_ssh_user", "wonderduck"))
+        return _deploy_receiver(base, slot, blob, digest, target.name, ssh_user=getattr(args, "robot_ssh_user", "sunrise"))
     if model["sha256"] == digest:
         return _report("unchanged", model, base)
     if model["active"]:
@@ -390,7 +390,7 @@ def deploy_model(path, slot, args, *, expected_sha256=None):
     except ModelControlConflict:
         # Studio confirms the conflict occurred before it submitted a model.
         print("控制权被占用，正在通过设备端更新程序停止当前控制并重试……", flush=True)
-        return _deploy_receiver(base, slot, blob, digest, target.name, ssh_user=getattr(args, "robot_ssh_user", "wonderduck"))
+        return _deploy_receiver(base, slot, blob, digest, target.name, ssh_user=getattr(args, "robot_ssh_user", "sunrise"))
     except ModelDeploymentUnknown as uncertain:
         print("模型请求中断，正在核对实机当前模型……", flush=True)
         current = _confirm_after_disconnect(opener, base, headers, slot, digest)

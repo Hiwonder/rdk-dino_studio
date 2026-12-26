@@ -668,7 +668,7 @@ fn router(state: AppState, media_port: u16) -> Router {
                 .and_then(|marker| studio_source_revision(&marker));
             axum::Json(serde_json::json!({ "revision": revision }))
         }))
-        .route("/licenses/wonderduck-3d-model.txt", get(|| async {
+        .route("/licenses/rdk-dino-3d-model.txt", get(|| async {
             ([(axum::http::header::CONTENT_TYPE, "text/plain; charset=utf-8")],
                 include_str!("../../console/web/public/assets/imu-viewer-resources/NOTICE.txt"))
         }))
